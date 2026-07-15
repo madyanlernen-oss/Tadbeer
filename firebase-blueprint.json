@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A user's task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 200 },
+        "hour": { "type": "number", "description": "0-23" },
+        "duration": { "type": "number", "description": "1-24" },
+        "priority": { 
+          "type": "string",
+          "enum": ["important-urgent", "important-not-urgent", "urgent-not-important", "not-important-not-urgent"]
+        },
+        "recurrence": {
+          "type": "string",
+          "enum": ["none", "daily", "weekly"]
+        },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "isCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "hour", "duration", "priority", "recurrence", "isCompleted"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "language": { "type": "string", "enum": ["ar", "en", "de"] },
+        "isDarkMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "language", "isDarkMode"]
+    }
+  },
+  "firestore": {
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Collection of tasks"
+    },
+    "/settings/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Collection of user settings, document ID is userId"
+    }
+  }
+}

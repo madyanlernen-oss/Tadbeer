@@ -1,0 +1,6 @@
+{
+  "name": "Time Matrix",
+  "description": "تطبيق ويب لإدارة المهام وتنظيم الوقت، يجمع بين جدول زمني يومي (24 ساعة) ومصفوفة أيزنهاور لتصنيف المهام حسب الأهمية والاستعجال، مع دعم تعدد المستخدمين واللغتين العربية والإنجليزية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "username": "hhs",
+      "salt": "d9061421624b584417448587037a8bcb",
+      "passwordHash": "a2d78a9a674eb516c0e221d0225a2b5d1b50572be290d2db3937ec2f9aba01d975c0195f4d3ffc8d8bd55a573b36ab57acf4b7f53fc4d3e03e5991f00c6a669d",
+      "createdAt": "2026-07-13T04:53:41.876Z"
+    },
+    {
+      "username": "test@test.com",
+      "salt": "036c0b6129188350ad11697dbbfa11aa",
+      "passwordHash": "a09742b14ed6610f11e4a699a7dde9278eb58546824233e75d1cee819775c9ce19c95b55e1a7205d6c7381adbb66dd82e29bce207244c06d25ecaa1d8f165788",
+      "createdAt": "2026-07-13T05:26:02.663Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "929cd445-d9a3-484e-8504-78d9ec0a10ac",
+      "username": "test@test.com",
+      "name": "تطوير التطبيق",
+      "hour": 10,
+      "duration": 2,
+      "priority": "important-urgent",
+      "recurrence": "daily",
+      "notes": "مراجعة الكود",
+      "isCompleted": false,
+      "createdAt": "2026-07-13T05:26:02.664Z",
+      "updatedAt": "2026-07-13T05:26:02.664Z"
+    },
+    {
+      "id": "b34d9c6e-10f6-4fda-a18e-272018ea2cd5",
+      "username": "test@test.com",
+      "name": "مراجعة التصميم",
+      "hour": 14,
+      "duration": 1,
+      "priority": "important-not-urgent",
+      "recurrence": "none",
+      "notes": "تصميم واجهة المستخدم",
+      "isCompleted": false,
+      "createdAt": "2026-07-13T05:26:02.664Z",
+      "updatedAt": "2026-07-13T05:26:02.664Z"
+    }
+  ],
+  "settings": {
+    "hhs": {
+      "language": "ar",
+      "isDarkMode": false
+    },
+    "test@test.com": {
+      "language": "ar",
+      "isDarkMode": true
+    }
+  },
+  "sessions": {}
+}

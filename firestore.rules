@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+    
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTask(data) {
+      return data.keys().hasAll(['id', 'userId', 'name', 'hour', 'duration', 'priority', 'recurrence', 'isCompleted'])
+        && data.userId == request.auth.uid
+        && data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 200
+        && data.hour is number
+        && data.duration is number
+        && data.priority in ["important-urgent", "important-not-urgent", "urgent-not-important", "not-important-not-urgent"]
+        && data.recurrence in ["none", "daily", "weekly"]
+        && (data.notes == null || (data.notes is string && data.notes.size() <= 1000))
+        && data.isCompleted is bool
+        && (data.createdAt == null || data.createdAt is string || data.createdAt is timestamp)
+        && (data.updatedAt == null || data.updatedAt is string || data.updatedAt is timestamp);
+    }
+
+    match /tasks/{taskId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(taskId) && isValidTask(incoming()) && incoming().keys().size() <= 12 && incoming().id == taskId;
+      allow update: if isSignedIn() && isValidId(taskId) && isValidTask(incoming()) 
+        && incoming().userId == existing().userId
+        && incoming().id == existing().id;
+      allow delete: if isSignedIn() && isValidId(taskId) && existing().userId == request.auth.uid;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['userId', 'language', 'isDarkMode'])
+        && data.userId == request.auth.uid
+        && data.language in ["ar", "en", "de"]
+        && data.isDarkMode is bool
+        && (data.updatedAt == null || data.updatedAt is string || data.updatedAt is timestamp);
+    }
+
+    match /settings/{userId} {
+      allow read: if isSignedIn() && userId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(userId) && userId == request.auth.uid && isValidSettings(incoming()) && incoming().keys().size() <= 5;
+      allow update: if isSignedIn() && isValidId(userId) && userId == request.auth.uid && isValidSettings(incoming())
+        && incoming().userId == existing().userId;
+    }
+  }
+}
